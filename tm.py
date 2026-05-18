@@ -372,10 +372,6 @@ class Simulator:
 
             if transition is None:
                 # No transition defined: implicitly reject
-                if self.trace:
-                    self.trace.record_step(
-                        step_count, current_state, symbol, self.tape, None
-                    )
                 return (False, "REJECT")
 
             # Apply transition: write, move, change state
