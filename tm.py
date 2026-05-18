@@ -357,9 +357,12 @@ class Simulator:
             # Read current symbol
             symbol = self.tape.read()
 
+            # Look up transition
+            transition = self.machine.get_transition(current_state, symbol)
+
             # Record trace before transition
             if self.trace:
-                self.trace.record_step(step_count, current_state, symbol, self.tape)
+                self.trace.record_step(step_count, current_state, symbol, self.tape, transition)
 
             # Check for halt conditions
             if current_state == self.machine.qaccept:
@@ -367,8 +370,6 @@ class Simulator:
             if current_state == self.machine.qreject:
                 return (False, "REJECT")
 
-            # Look up transition
-            transition = self.machine.get_transition(current_state, symbol)
             if transition is None:
                 # No transition defined: implicitly reject
                 if self.trace:
