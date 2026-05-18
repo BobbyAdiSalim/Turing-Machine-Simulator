@@ -1,0 +1,92 @@
+{
+  "name": "Binary Successor",
+  "description": "Accepts any binary input and computes n+1 (result left on tape)",
+  "states": ["q0", "q1", "q2", "q3", "q4", "qaccept", "qreject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "_"],
+  "start_state": "q0",
+  "accept_state": "qaccept",
+  "reject_state": "qreject",
+  "transitions": [
+    {
+      "from": "q0",
+      "symbol": "_",
+      "to": "q1",
+      "write": "_",
+      "move": "R",
+      "comment": "Empty input: write 1 and accept"
+    },
+    {
+      "from": "q0",
+      "symbol": "0",
+      "to": "q0",
+      "write": "0",
+      "move": "R",
+      "comment": "Move right to find rightmost bit"
+    },
+    {
+      "from": "q0",
+      "symbol": "1",
+      "to": "q0",
+      "write": "1",
+      "move": "R",
+      "comment": "Move right to find rightmost bit"
+    },
+    {
+      "from": "q0",
+      "symbol": "_",
+      "to": "q2",
+      "write": "_",
+      "move": "L",
+      "comment": "Reached end, now move left to rightmost digit"
+    },
+    {
+      "from": "q2",
+      "symbol": "0",
+      "to": "q3",
+      "write": "1",
+      "move": "L",
+      "comment": "Rightmost is 0, flip to 1, done"
+    },
+    {
+      "from": "q2",
+      "symbol": "1",
+      "to": "q2",
+      "write": "0",
+      "move": "L",
+      "comment": "Rightmost is 1, flip to 0, carry continues left"
+    },
+    {
+      "from": "q2",
+      "symbol": "_",
+      "to": "q3",
+      "write": "1",
+      "move": "R",
+      "comment": "Carry propagated to leftmost, insert 1"
+    },
+    {
+      "from": "q3",
+      "symbol": "_",
+      "to": "qaccept",
+      "write": "_",
+      "move": "R",
+      "comment": "Increment complete, accept"
+    },
+    {
+      "from": "q3",
+      "symbol": "0",
+      "to": "qaccept",
+      "write": "0",
+      "move": "R",
+      "comment": "Result ready, accept"
+    },
+    {
+      "from": "q3",
+      "symbol": "1",
+      "to": "qaccept",
+      "write": "1",
+      "move": "R",
+      "comment": "Result ready, accept"
+    }
+  ]
+}

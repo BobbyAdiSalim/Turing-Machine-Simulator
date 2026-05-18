@@ -1,0 +1,132 @@
+{
+  "name": "Binary Palindrome Checker",
+  "description": "Accepts binary strings that are palindromes (reads same forwards and backwards)",
+  "states": ["q0", "q1", "q2", "q3", "q4", "qaccept", "qreject"],
+  "input_alphabet": ["0", "1"],
+  "tape_alphabet": ["0", "1", "_", "X"],
+  "start_state": "q0",
+  "accept_state": "qaccept",
+  "reject_state": "qreject",
+  "transitions": [
+    {
+      "from": "q0",
+      "symbol": "_",
+      "to": "qaccept",
+      "write": "_",
+      "move": "R",
+      "comment": "Empty input is a palindrome"
+    },
+    {
+      "from": "q0",
+      "symbol": "0",
+      "to": "q1",
+      "write": "X",
+      "move": "R",
+      "comment": "Mark first 0, move right"
+    },
+    {
+      "from": "q0",
+      "symbol": "1",
+      "to": "q2",
+      "write": "X",
+      "move": "R",
+      "comment": "Mark first 1, move right"
+    },
+    {
+      "from": "q1",
+      "symbol": "0",
+      "to": "q1",
+      "write": "0",
+      "move": "R",
+      "comment": "First was 0, skip 0s moving right"
+    },
+    {
+      "from": "q1",
+      "symbol": "1",
+      "to": "q1",
+      "write": "1",
+      "move": "R",
+      "comment": "First was 0, skip 1s moving right"
+    },
+    {
+      "from": "q1",
+      "symbol": "_",
+      "to": "q3",
+      "write": "_",
+      "move": "L",
+      "comment": "Reached end, last must be 0; move left"
+    },
+    {
+      "from": "q2",
+      "symbol": "0",
+      "to": "q2",
+      "write": "0",
+      "move": "R",
+      "comment": "First was 1, skip 0s moving right"
+    },
+    {
+      "from": "q2",
+      "symbol": "1",
+      "to": "q2",
+      "write": "1",
+      "move": "R",
+      "comment": "First was 1, skip 1s moving right"
+    },
+    {
+      "from": "q2",
+      "symbol": "_",
+      "to": "q4",
+      "write": "_",
+      "move": "L",
+      "comment": "Reached end, last must be 1; move left"
+    },
+    {
+      "from": "q3",
+      "symbol": "0",
+      "to": "qaccept",
+      "write": "X",
+      "move": "L",
+      "comment": "Last is 0 (matches first 0)"
+    },
+    {
+      "from": "q3",
+      "symbol": "1",
+      "to": "qreject",
+      "write": "1",
+      "move": "R",
+      "comment": "Last is 1 but first was 0 (no match)"
+    },
+    {
+      "from": "q3",
+      "symbol": "X",
+      "to": "qaccept",
+      "write": "X",
+      "move": "L",
+      "comment": "Already processed all, accept"
+    },
+    {
+      "from": "q4",
+      "symbol": "1",
+      "to": "qaccept",
+      "write": "X",
+      "move": "L",
+      "comment": "Last is 1 (matches first 1)"
+    },
+    {
+      "from": "q4",
+      "symbol": "0",
+      "to": "qreject",
+      "write": "0",
+      "move": "R",
+      "comment": "Last is 0 but first was 1 (no match)"
+    },
+    {
+      "from": "q4",
+      "symbol": "X",
+      "to": "qaccept",
+      "write": "X",
+      "move": "L",
+      "comment": "Already processed all, accept"
+    }
+  ]
+}

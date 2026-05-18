@@ -1,0 +1,72 @@
+{
+  "name": "Template Turing Machine",
+  "description": "Template for defining custom Turing machines. Copy this file and modify to create new machines.",
+  "states": [
+    "q0",
+    "q1",
+    "qaccept",
+    "qreject"
+  ],
+  "input_alphabet": [
+    "0",
+    "1"
+  ],
+  "tape_alphabet": [
+    "0",
+    "1",
+    "_"
+  ],
+  "start_state": "q0",
+  "accept_state": "qaccept",
+  "reject_state": "qreject",
+  "transitions": [
+    {
+      "from": "q0",
+      "symbol": "0",
+      "to": "q1",
+      "write": "0",
+      "move": "R",
+      "comment": "From state q0, reading 0: go to q1, write 0, move right"
+    },
+    {
+      "from": "q0",
+      "symbol": "1",
+      "to": "q1",
+      "write": "1",
+      "move": "R",
+      "comment": "From state q0, reading 1: go to q1, write 1, move right"
+    },
+    {
+      "from": "q0",
+      "symbol": "_",
+      "to": "qaccept",
+      "write": "_",
+      "move": "R",
+      "comment": "From state q0, reading blank: accept"
+    },
+    {
+      "from": "q1",
+      "symbol": "0",
+      "to": "qaccept",
+      "write": "0",
+      "move": "R",
+      "comment": "From state q1, reading 0: accept"
+    },
+    {
+      "from": "q1",
+      "symbol": "1",
+      "to": "qreject",
+      "write": "1",
+      "move": "R",
+      "comment": "From state q1, reading 1: reject"
+    },
+    {
+      "from": "q1",
+      "symbol": "_",
+      "to": "qaccept",
+      "write": "_",
+      "move": "R",
+      "comment": "From state q1, reading blank: accept"
+    }
+  ]
+}
